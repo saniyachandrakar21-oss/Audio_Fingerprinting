@@ -243,7 +243,7 @@ def plot_offset_histogram(matched_song, offset_count):
     elif max_count <= 100:
         step = 10
     elif max_count <= 500:
-        step = 50
+        step = 15
     else:
         step = 100
     ax.yaxis.set_major_locator(MultipleLocator(step))
