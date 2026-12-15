@@ -13,7 +13,7 @@ import pandas as pd
 import numpy as np
 
 import soundfile as sf
-from scipy.signal import spectrogram as scipy_spectrogram
+from scipy.signal import spectrogram as small_spectrogram
 
 import matplotlib.pyplot as plt
 import tempfile
@@ -44,6 +44,14 @@ def load_library_data():
         return pickle.load(f)
 
 library_data = load_library_data()
+def small_spectrogram(audio, fs, max_freq=5000, max_cols=500):
+    """Spectrogram for display only: cut above 5 kHz and shrink the time axis."""
+    from scipy.signal import spectrogram as _spec
+    f, t, S = _spec(audio, fs, nperseg=512)
+    keep = f <= max_freq
+    f, S = f[keep], S[keep]
+    step = max(1, S.shape[1] // max_cols)
+    return f, t[::step], S[:, ::step].astype(np.float32)
 
 st.title("🎵 EE200: Audio Fingerprinting")
 
@@ -153,10 +161,10 @@ with tab2:
                 fig, ax = plt.subplots(figsize=(4, 3))
 
                 # ADD THESE LINES:
-                from scipy.signal import spectrogram as scipy_spectrogram
-                freq_s, time_s, Sxx = scipy_spectrogram(audio, fs, nperseg=512)
+                from scipy.signal import spectrogram as small_spectrogram
+                freq_s, time_s, Sxx = small_spectrogram(audio, fs)
                 Sxx_db = 10 * np.log10(Sxx + 1e-10)
-                ax.pcolormesh(time_s, freq_s, Sxx_db, shading="gouraud")
+                ax.pcolormesh(time_s, freq_s, Sxx_db, shading="auto")
                 ax.set_ylim(0, 5000)
                 ax.set_xlabel("Time (s)")
                 ax.set_ylabel("Frequency (Hz)")
@@ -182,10 +190,10 @@ with tab2:
                     time_vals = np.array(constellation_data[0]["time"])
                     spec_in_db = np.array(constellation_data[0]["spec_in_db"])
 
-                    freq_s, time_s, Sxx = scipy_spectrogram(audio, fs, nperseg=512)
+                    freq_s, time_s, Sxx = small_spectrogram(audio, fs, nperseg=512)
                     Sxx_db = 10 * np.log10(Sxx + 1e-10)
 
-                    ax1.pcolormesh(time_s, freq_s, Sxx_db, shading="gouraud")
+                    ax1.pcolormesh(time_s, freq_s, Sxx_db, shading="auto")
                     ax1.scatter(
                         time_vals[peaks[:, 1]],
                         frequency[peaks[:, 0]],
@@ -327,10 +335,10 @@ with tab3:
                         fig, ax = plt.subplots(figsize=(4, 3))
 
                         # ADD THESE LINES:
-                        from scipy.signal import spectrogram as scipy_spectrogram
-                        freq_s, time_s, Sxx = scipy_spectrogram(audio, fs, nperseg=512)
+                        from scipy.signal import spectrogram as small_spectrogram
+                        freq_s, time_s, Sxx = small_spectrogram(audio, fs, nperseg=512)
                         Sxx_db = 10 * np.log10(Sxx + 1e-10)
-                        ax.pcolormesh(time_s, freq_s, Sxx_db, shading="gouraud")
+                        ax.pcolormesh(time_s, freq_s, Sxx_db, shading="auto")
                         ax.set_ylim(0, 5000)
                         ax.set_xlabel("Time (s)")
                         ax.set_ylabel("Frequency (Hz)")
@@ -356,10 +364,10 @@ with tab3:
                             time_vals = np.array(constellation_data[0]["time"])
                             spec_in_db = np.array(constellation_data[0]["spec_in_db"])
 
-                            freq_s, time_s, Sxx = scipy_spectrogram(audio, fs, nperseg=512)
+                            freq_s, time_s, Sxx = small_spectrogram(audio, fs, nperseg=512)
                             Sxx_db = 10 * np.log10(Sxx + 1e-10)
 
-                            ax1.pcolormesh(time_s, freq_s, Sxx_db, shading="gouraud")
+                            ax1.pcolormesh(time_s, freq_s, Sxx_db, shading="auto")
                             ax1.scatter(
                                 time_vals[peaks[:, 1]],
                                 frequency[peaks[:, 0]],
