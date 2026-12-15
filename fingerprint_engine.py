@@ -235,7 +235,19 @@ def plot_offset_histogram(matched_song, offset_count):
     ax.set_xlabel("Offset")
 
     ax.set_ylabel("Match Count")
-
+    # choose a readable y-axis step from the tallest bar
+    from matplotlib.ticker import MultipleLocator
+    max_count = max(counts)
+    if max_count <= 50:
+        step = 5
+    elif max_count <= 100:
+        step = 10
+    elif max_count <= 500:
+        step = 50
+    else:
+        step = 100
+    ax.yaxis.set_major_locator(MultipleLocator(step))
+    ax.set_ylim(0, max_count * 1.1)
     return fig
 def get_library_data(song_folder):
 
