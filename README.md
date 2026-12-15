@@ -22,20 +22,17 @@ The application is deployed on Hugging Face Spaces:
 
 ## Screenshots
 <h3>App Interface</h3>
-<p align="center">
-  <img src="images/app_interface.jpeg" width="500">
-</p>
+<img width="860" height="511" alt="image" src="https://github.com/user-attachments/assets/1eb529bf-9c1e-485e-b3f8-e605e7f9b175" />
+
 
 ## Intermediatary steps in identification
 <h3>Spectrogram</h3>
-<p align="center">
-  <img src="images/spectrogram.jpeg" width="500">
-</p>
+<img width="707" height="478" alt="image" src="https://github.com/user-attachments/assets/becb85a5-f16e-415e-ac30-88e9e10f1e7a" />
+
 
 <h3>Constellation map</h3>
-<p align="center">
-  <img src="images/constellation_maps.jpeg" width="500">
-</p>
+<img width="844" height="373" alt="image" src="https://github.com/user-attachments/assets/df26ad9f-403d-4c87-8c55-4709a7b6cc2a" />
+
 
 <h3>Offset Histogram</h3>
 <p align="center">
