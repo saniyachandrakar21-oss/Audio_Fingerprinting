@@ -5,7 +5,7 @@ A Shazam-inspired song recognition system built as an **EE200** course project. 
 ## 🚀 Live Demo
 The application is deployed on Render:
 
-🔗 https://audio-fingerprinting.onrender.com
+🔗 https://audio-fingerprinting-1.onrender.com/
 
 
 > **Notes**
